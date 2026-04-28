@@ -1,0 +1,47 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/marketplace;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  # ---------- PostgreSQL (production) ----------
+  # Uncomment the block below and remove the H2 block above
+  # datasource:
+  #   url: jdbc:postgresql://localhost:5432/bs_marketplace
+  #   username: ${DB_USER}
+  #   password: ${DB_PASSWORD}
+  # jpa:
+  #   database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+jwt:
+  # Generate with: openssl rand -base64 64
+  secret: ${JWT_SECRET:bXlTdXBlclNlY3JldEtleUZvckJTTWFya2V0cGxhY2VBcHAyMDI2IVZlcnlMb25nS2V5}
+  expiration-ms: 2592000000   # 30 days
+
+google:
+  client-id: ${GOOGLE_CLIENT_ID:958756735097-ttvrces12lvp5qhaen6l23tdt0nvdsgv.apps.googleusercontent.com}
+
+# UIDAI Aadhaar sandbox (replace with production URLs when licensed)
+aadhaar:
+  demo-mode: true           # set false to call real UIDAI APIs
+  otp-expiry-minutes: 5
+
+logging:
+  level:
+    com.bs.marketplace: INFO
+    org.springframework.security: WARN
